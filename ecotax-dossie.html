@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoTax · Dossiê de Apresentação</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=Bebas+Neue&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --folder-tan: #d4a574;
+  --folder-tan-dark: #b8895a;
+  --folder-tan-light: #e6c195;
+  --paper-cream: #f4ecd8;
+  --paper-cream-dark: #e8dec5;
+  --ink-black: #2b2620;
+  --ink-red: #b13e3e;
+  --ink-blue: #2c4a6b;
+  --stamp-green: #5a7d4e;
+  --shadow-soft: rgba(0,0,0,0.15);
+  --shadow-deep: rgba(0,0,0,0.35);
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Courier Prime', monospace;
+  background: 
+    radial-gradient(ellipse at center, #3a3026 0%, #1a1410 100%);
+  perspective: 2500px;
+}
+
+/* Wood desk texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      rgba(139, 90, 43, 0.03) 1px,
+      transparent 2px,
+      transparent 60px,
+      rgba(139, 90, 43, 0.05) 61px,
+      transparent 62px,
+      transparent 120px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      rgba(0,0,0,0.02) 100px,
+      transparent 200px
+    );
+  pointer-events: none;
+}
+
+/* Grain texture overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.02) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(0,0,0,0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.folder-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90vw, 1200px);
+  height: min(85vh, 750px);
+  transform-style: preserve-3d;
+  z-index: 10;
+}
+
+/* The folder back cover */
+.folder-back {
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(135deg, var(--folder-tan-dark) 0%, var(--folder-tan) 50%, var(--folder-tan-dark) 100%);
+  border-radius: 4px 12px 8px 4px;
+  box-shadow: 
+    0 30px 60px var(--shadow-deep),
+    0 10px 20px var(--shadow-soft),
+    inset 0 0 60px rgba(0,0,0,0.15);
+}
+
+/* Manila folder texture */
+.folder-back::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent 0px,
+      rgba(139, 90, 43, 0.04) 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0px,
+      rgba(0,0,0,0.03) 1px,
+      transparent 3px
+    );
+  border-radius: inherit;
+  opacity: 0.6;
+}
+
+/* Folder tab */
+.folder-tab {
+  position: absolute;
+  top: -32px;
+  left: 60px;
+  width: 200px;
+  height: 40px;
+  background: linear-gradient(180deg, var(--folder-tan-light) 0%, var(--folder-tan) 100%);
+  border-radius: 12px 12px 0 0;
+  box-shadow: 
+    0 -4px 12px var(--shadow-soft),
+    inset 0 -8px 16px rgba(0,0,0,0.1);
+}
+
+.folder-tab::after {
+  content: 'ECOTAX · CONFIDENCIAL';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Special Elite', monospace;
+  font-size: 11px;
+  color: var(--ink-black);
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+/* Pages stack */
+.pages-stack {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  transform-style: preserve-3d;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  background: var(--paper-cream);
+  border-radius: 2px;
+  box-shadow: 
+    0 2px 8px var(--shadow-soft),
+    0 1px 0 rgba(0,0,0,0.1);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(ellipse at 20% 10%, rgba(180, 140, 80, 0.15) 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 90%, rgba(180, 140, 80, 0.1) 0%, transparent 40%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      rgba(0,0,0,0.008) 1px,
+      transparent 2px,
+      transparent 6px
+    );
+  pointer-events: none;
+}
+
+/* Page lines */
+.page::after {
+  content: '';
+  position: absolute;
+  inset: 50px 40px 40px 80px;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 27px,
+    rgba(44, 74, 107, 0.15) 28px,
+    rgba(44, 74, 107, 0.15) 29px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Vertical red margin line */
+.page-margin {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 60px;
+  width: 1px;
+  background: var(--ink-red);
+  opacity: 0.4;
+  z-index: 1;
+}
+
+/* Holes punched */
+.page-holes {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 80px 0;
+  z-index: 2;
+}
+
+.page-holes::before,
+.page-holes::after,
+.page-holes span {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, #1a1410 30%, transparent 70%);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 3px rgba(0,0,0,0.6);
+}
+
+.page-holes::before { content: ''; }
+.page-holes::after { content: ''; }
+
+.page-content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  padding: 50px 60px 50px 90px;
+  display: flex;
+  flex-direction: column;
+}
+
+.page.flipped {
+  transform: rotateY(-180deg);
+}
+
+.page-back {
+  position: absolute;
+  inset: 0;
+  background: var(--paper-cream-dark);
+  border-radius: 2px;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+/* ======= TYPOGRAPHY ======= */
+.stamp {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 2px solid;
+  font-family: 'Special Elite', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transform: rotate(-3deg);
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.stamp.red { color: var(--ink-red); border-color: var(--ink-red); }
+.stamp.blue { color: var(--ink-blue); border-color: var(--ink-blue); }
+.stamp.green { color: var(--stamp-green); border-color: var(--stamp-green); }
+
+.page-number {
+  position: absolute;
+  bottom: 20px;
+  right: 30px;
+  font-family: 'Special Elite', monospace;
+  font-size: 12px;
+  color: var(--ink-black);
+  opacity: 0.5;
+  z-index: 4;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 2px dashed rgba(44, 74, 107, 0.3);
+}
+
+.doc-meta {
+  font-family: 'Special Elite', monospace;
+  font-size: 10px;
+  color: var(--ink-black);
+  opacity: 0.6;
+  line-height: 1.6;
+}
+
+h1.title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 7vw, 88px);
+  color: var(--ink-black);
+  letter-spacing: 4px;
+  line-height: 0.9;
+  margin-bottom: 10px;
+}
+
+h2.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 56px);
+  color: var(--ink-black);
+  letter-spacing: 3px;
+  line-height: 1;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+h2.section-title::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: var(--ink-red);
+  margin-top: 10px;
+}
+
+.subtitle {
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(14px, 1.6vw, 18px);
+  color: var(--ink-blue);
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.body-text {
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(12px, 1.3vw, 15px);
+  color: var(--ink-black);
+  line-height: 1.7;
+}
+
+/* COVER PAGE */
+.cover-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.cover-meta {
+  font-family: 'Special Elite', monospace;
+  font-size: 12px;
+  color: var(--ink-black);
+  opacity: 0.7;
+  margin-bottom: 40px;
+  letter-spacing: 2px;
+}
+
+.cover-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(80px, 14vw, 180px);
+  color: var(--ink-black);
+  letter-spacing: 8px;
+  line-height: 0.9;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.05);
+}
+
+.cover-subtitle {
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(14px, 1.8vw, 22px);
+  color: var(--ink-blue);
+  font-weight: 700;
+  margin-bottom: 60px;
+  letter-spacing: 2px;
+}
+
+.cover-stamps {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.cover-footer {
+  position: absolute;
+  bottom: 50px;
+  left: 90px;
+  right: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-family: 'Special Elite', monospace;
+  font-size: 11px;
+  color: var(--ink-black);
+  opacity: 0.6;
+}
+
+/* GRID LAYOUTS */
+.grid-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  flex: 1;
+}
+
+.grid-card {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(44, 74, 107, 0.2);
+  border-left: 4px solid var(--ink-red);
+  padding: 20px;
+  position: relative;
+}
+
+.grid-card.blue { border-left-color: var(--ink-blue); }
+.grid-card.green { border-left-color: var(--stamp-green); }
+
+.card-icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(18px, 2.2vw, 26px);
+  color: var(--ink-black);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.card-text {
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(11px, 1.2vw, 14px);
+  color: var(--ink-black);
+  line-height: 1.5;
+}
+
+/* ARCHITECTURE */
+.arch-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  justify-content: center;
+}
+
+.arch-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 18px;
+  background: rgba(255, 255, 255, 0.3);
+  border-left: 4px solid var(--ink-blue);
+  position: relative;
+}
+
+.arch-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--ink-red);
+  letter-spacing: 1px;
+  min-width: 35px;
+}
+
+.arch-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(16px, 2vw, 22px);
+  color: var(--ink-black);
+  letter-spacing: 2px;
+  min-width: 160px;
+}
+
+.arch-tech {
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(11px, 1.2vw, 14px);
+  color: var(--ink-blue);
+  font-weight: 700;
+  flex: 1;
+}
+
+.arch-desc {
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(10px, 1.1vw, 13px);
+  color: var(--ink-black);
+  opacity: 0.7;
+  text-align: right;
+}
+
+/* TABLE */
+.data-table {
+  width: 100%;
+  margin-top: 15px;
+  border-collapse: collapse;
+  font-family: 'Courier Prime', monospace;
+}
+
+.data-table th {
+  background: var(--ink-black);
+  color: var(--paper-cream);
+  padding: 8px 12px;
+  font-size: clamp(10px, 1.2vw, 13px);
+  text-align: left;
+  letter-spacing: 1px;
+}
+
+.data-table td {
+  padding: 8px 12px;
+  font-size: clamp(11px, 1.2vw, 13px);
+  border-bottom: 1px dashed rgba(0,0,0,0.2);
+}
+
+.data-table .price {
+  color: var(--stamp-green);
+  font-weight: 700;
+}
+
+/* SCENARIO BOXES */
+.scenarios-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  flex: 1;
+}
+
+.scenario-box {
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px solid var(--ink-black);
+  padding: 20px;
+  position: relative;
+}
+
+.scenario-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(22px, 2.8vw, 32px);
+  color: var(--ink-black);
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink-red);
+}
+
+.scenario-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(11px, 1.2vw, 14px);
+  border-bottom: 1px dotted rgba(0,0,0,0.2);
+}
+
+.scenario-total {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 3px double var(--ink-black);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(18px, 2.2vw, 26px);
+  letter-spacing: 2px;
+  color: var(--stamp-green);
+}
+
+/* STEPS */
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1;
+  justify-content: center;
+}
+
+.step-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.3);
+  border-left: 4px solid var(--ink-red);
+}
+
+.step-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 56px);
+  color: var(--ink-red);
+  line-height: 0.8;
+  min-width: 60px;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(18px, 2.2vw, 26px);
+  color: var(--ink-black);
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.step-desc {
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(11px, 1.2vw, 14px);
+  color: var(--ink-black);
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+/* Navigation */
+.nav-controls {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  z-index: 100;
+  background: rgba(0,0,0,0.6);
+  padding: 12px 24px;
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+}
+
+.nav-btn {
+  background: var(--folder-tan-light);
+  color: var(--ink-black);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-family: 'Special Elite', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.nav-btn:hover {
+  background: var(--folder-tan);
+  transform: scale(1.05);
+}
+
+.nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.page-counter {
+  color: var(--paper-cream);
+  font-family: 'Special Elite', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* ===== STAPLER ANIMATION ===== */
+.stapler-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #4a3a28 0%, #1a1410 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stapler-scene.active {
+  opacity: 1;
+  pointer-events: all;
+  transition: opacity 0.5s;
+}
+
+/* Wall background */
+.wall {
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(180deg, #d4c5a8 0%, #b8a586 100%);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      rgba(0,0,0,0.03) 2px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      rgba(0,0,0,0.02) 2px,
+      transparent 4px
+    );
+}
+
+/* The folder being stapled */
+.final-folder {
+  position: relative;
+  width: min(70vw, 700px);
+  height: min(60vh, 500px);
+  background: linear-gradient(135deg, var(--folder-tan-dark) 0%, var(--folder-tan) 50%, var(--folder-tan-dark) 100%);
+  border-radius: 4px;
+  box-shadow: 
+    0 30px 50px rgba(0,0,0,0.4),
+    0 10px 20px rgba(0,0,0,0.2);
+  transform: scale(0) rotate(-5deg);
+  opacity: 0;
+  z-index: 2;
+}
+
+.stapler-scene.active .final-folder {
+  animation: folderAppear 1s 0.3s forwards ease-out;
+}
+
+@keyframes folderAppear {
+  0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+  100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+}
+
+.final-folder .folder-tab {
+  top: -28px;
+  left: 50px;
+  width: 180px;
+  height: 35px;
+}
+
+.final-folder-content {
+  position: absolute;
+  inset: 30px;
+  background: var(--paper-cream);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+}
+
+.final-folder-content h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 10vw, 120px);
+  color: var(--ink-black);
+  letter-spacing: 8px;
+  line-height: 0.9;
+  margin-bottom: 20px;
+}
+
+.final-folder-content p {
+  font-family: 'Courier Prime', monospace;
+  font-size: clamp(14px, 1.8vw, 22px);
+  color: var(--ink-blue);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.final-stamp {
+  position: absolute;
+  bottom: 60px;
+  right: 60px;
+  font-family: 'Special Elite', monospace;
+  font-size: clamp(16px, 2vw, 24px);
+  color: var(--ink-red);
+  border: 4px solid var(--ink-red);
+  padding: 8px 20px;
+  transform: rotate(-15deg);
+  letter-spacing: 4px;
+  opacity: 0;
+}
+
+.stapler-scene.active .final-stamp {
+  animation: stampAppear 0.4s 2.5s forwards;
+}
+
+@keyframes stampAppear {
+  0% { transform: rotate(-15deg) scale(3); opacity: 0; }
+  60% { transform: rotate(-15deg) scale(0.9); opacity: 1; }
+  100% { transform: rotate(-15deg) scale(1); opacity: 0.85; }
+}
+
+/* The stapler */
+.stapler {
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 100px;
+  z-index: 3;
+  opacity: 0;
+}
+
+.stapler-scene.active .stapler {
+  animation: stapleDrop 1.2s 1.4s forwards cubic-bezier(0.5, -0.3, 0.5, 1.5);
+}
+
+@keyframes stapleDrop {
+  0% {
+    top: -200px;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    top: calc(50% - 250px);
+  }
+  75% {
+    top: calc(50% - 200px);
+  }
+  85% {
+    top: calc(50% - 250px);
+  }
+  100% {
+    top: calc(50% - 220px);
+    opacity: 1;
+  }
+}
+
+/* Stapler body */
+.stapler-top {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background: linear-gradient(180deg, #c8312a 0%, #8b1a14 100%);
+  border-radius: 25px 25px 8px 8px;
+  box-shadow: 
+    inset 0 -10px 15px rgba(0,0,0,0.3),
+    inset 0 5px 10px rgba(255,255,255,0.2);
+}
+
+.stapler-top::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 20px;
+  right: 20px;
+  height: 4px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 2px;
+}
+
+.stapler-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  right: 10px;
+  height: 25px;
+  background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 100%);
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* The staple that gets shot */
+.staple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 18px;
+  z-index: 4;
+  opacity: 0;
+}
+
+.stapler-scene.active .staple {
+  animation: stapleShot 0.3s 2.3s forwards;
+}
+
+@keyframes stapleShot {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.staple::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(180deg, #d4d4d4, #888);
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.staple::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 4px;
+  width: 4px;
+  height: 13px;
+  background: linear-gradient(180deg, #aaa, #666);
+  box-shadow: 48px 0 0 #888;
+}
+
+/* Impact effect */
+.impact {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+  opacity: 0;
+  z-index: 5;
+}
+
+.stapler-scene.active .impact {
+  animation: impactPulse 0.5s 2.3s forwards;
+}
+
+@keyframes impactPulse {
+  0% { width: 0; height: 0; opacity: 0; }
+  30% { width: 200px; height: 200px; opacity: 1; }
+  100% { width: 400px; height: 400px; opacity: 0; }
+}
+
+/* Shake on impact */
+.stapler-scene.active .final-folder {
+  animation: 
+    folderAppear 1s 0.3s forwards ease-out,
+    shakeImpact 0.4s 2.3s ease-out;
+}
+
+@keyframes shakeImpact {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  25% { transform: scale(1.02) rotate(-3.5deg) translateY(2px); }
+  50% { transform: scale(1) rotate(-2.5deg) translateY(-1px); }
+  75% { transform: scale(1) rotate(-3deg); }
+}
+
+/* Final text */
+.final-message {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  opacity: 0;
+  z-index: 6;
+}
+
+.stapler-scene.active .final-message {
+  animation: fadeInFinal 1s 3s forwards;
+}
+
+@keyframes fadeInFinal {
+  to { opacity: 1; }
+}
+
+.final-message p {
+  font-family: 'Special Elite', monospace;
+  font-size: 14px;
+  color: var(--paper-cream);
+  letter-spacing: 3px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.restart-btn {
+  margin-top: 15px;
+  background: var(--ink-red);
+  color: var(--paper-cream);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-family: 'Special Elite', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.restart-btn:hover {
+  background: #8b1a14;
+  transform: scale(1.05);
+}
+
+/* Decorative paperclip */
+.paperclip {
+  position: absolute;
+  top: 30px;
+  right: 80px;
+  width: 30px;
+  height: 70px;
+  border: 3px solid #888;
+  border-radius: 15px 15px 4px 4px;
+  border-bottom: none;
+  z-index: 5;
+  opacity: 0.7;
+}
+
+.paperclip::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 18px;
+  height: 50px;
+  border: 2px solid #888;
+  border-radius: 9px 9px 4px 4px;
+  border-bottom: none;
+  transform: translateX(-50%);
+}
+
+/* HIDE PAGES BEHIND COVER INITIALLY */
+.page:not(.active):not(.flipped) {
+  pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .folder-container { width: 95vw; height: 80vh; }
+  .grid-2x2 { grid-template-columns: 1fr; gap: 12px; }
+  .scenarios-grid { grid-template-columns: 1fr; }
+  .arch-row { flex-wrap: wrap; }
+  .arch-desc { display: none; }
+  .page-content { padding: 30px 25px 30px 55px; }
+  .page-holes { left: 12px; padding: 50px 0; }
+  .folder-tab { width: 140px; height: 30px; top: -24px; left: 30px; }
+  .folder-tab::after { font-size: 9px; }
+}
+</style>
+</head>
+<body>
+
+<div class="folder-container">
+  <div class="folder-back">
+    <div class="folder-tab"></div>
+  </div>
+
+  <div class="pages-stack" id="pagesStack">
+
+    <!-- PAGE 1: COVER -->
+    <div class="page" data-page="1" style="z-index: 11;">
+      <div class="page-margin"></div>
+      <div class="page-holes"><span></span><span></span><span></span></div>
+      <div class="paperclip"></div>
+      <div class="page-content">
+        <div class="cover-content">
+          <p class="cover-meta">// DOSSIÊ Nº 001 · CLASSIFICAÇÃO: ALTA PRIORIDADE //</p>
+          <h1 class="cover-title">EcoTax</h1>
+          <p class="cover-subtitle">INTELIGÊNCIA TRIBUTÁRIA &amp; JURÍDICA · IA</p>
+          <div class="cover-stamps">
+            <span class="stamp red">CONFIDENCIAL</span>
+            <span class="stamp blue">PROJETO ATIVO</span>
+            <span class="stamp green">PROTÓTIPO</span>
+          </div>
+        </div>
+        <div class="cover-footer">
+          <span>ARQUIVO: ECTX-2025-001</span>
+          <span>DATA: 25/05/2026</span>
+        </div>
+      </div>
+      <div class="page-number">— 01 —</div>
+      <div class="page-back"></div>
+    </div>
+
+    <!-- PAGE 2: PROBLEM -->
+    <div class="page" data-page="2" style="z-index: 10;">
+      <div class="page-margin"></div>
+      <div class="page-holes"><span></span><span></span><span></span></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="section-title">O PROBLEMA</h2>
+          </div>
+          <div class="doc-meta">
+            SEÇÃO 01<br>
+            DIAGNÓSTICO
+          </div>
+        </div>
+        <div class="grid-2x2">
+          <div class="grid-card">
+            <div class="card-icon">⏱️</div>
+            <h3 class="card-title">Tempo Desperdiçado</h3>
+            <p class="card-text">Contadores e advogados gastam horas pesquisando legislação tributária manualmente, atrasando análises.</p>
+          </div>
+          <div class="grid-card blue">
+            <div class="card-icon">📚</div>
+            <h3 class="card-title">Jurisprudência Infinita</h3>
+            <p class="card-text">Acompanhar decisões dos tribunais é humanamente impossível em volume. Oportunidades se perdem.</p>
+          </div>
+          <div class="grid-card green">
+            <div class="card-icon">💼</div>
+            <h3 class="card-title">Falta de Escala</h3>
+            <p class="card-text">Pequenos escritórios não escalam sem aumentar drasticamente o time. Análise manual e lenta.</p>
+          </div>
+          <div class="grid-card">
+            <div class="card-icon">⚖️</div>
+            <h3 class="card-title">Risco de Erro</h3>
+            <p class="card-text">Sem sistema centralizado, análises ficam inconsistentes. Contexto entre casos se perde.</p>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">— 02 —</div>
+      <div class="page-back"></div>
+    </div>
+
+    <!-- PAGE 3: SOLUTION -->
+    <div class="page" data-page="3" style="z-index: 9;">
+      <div class="page-margin"></div>
+      <div class="page-holes"><span></span><span></span><span></span></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="section-title">A SOLUÇÃO</h2>
+          </div>
+          <div class="doc-meta">
+            SEÇÃO 02<br>
+            PROPOSTA
+          </div>
+        </div>
+        <div class="grid-2x2">
+          <div class="grid-card">
+            <div class="card-icon">🤖</div>
+            <h3 class="card-title">IA Tributária</h3>
+            <p class="card-text">LLM com RAG isolado por dossiê. Zero alucinação jurídica. Cada conclusão aponta a lei exata usada.</p>
+          </div>
+          <div class="grid-card blue">
+            <div class="card-icon">🕷️</div>
+            <h3 class="card-title">Crawler Ativo</h3>
+            <p class="card-text">Coleta leis e jurisprudência 24/7. Diário Oficial + API CNJ. Vector store sempre atualizado.</p>
+          </div>
+          <div class="grid-card green">
+            <div class="card-icon">📂</div>
+            <h3 class="card-title">Dossiês Visuais</h3>
+            <p class="card-text">Organização drag &amp; drop por cliente/CNPJ. Contexto isolado por pasta. Trilha de evidências.</p>
+          </div>
+          <div class="grid-card">
+            <div class="card-icon">⚡</div>
+            <h3 class="card-title">Parecer Automático</h3>
+            <p class="card-text">Análise completa em minutos com trilha de evidências. Cada conclusão referencia a lei exata.</p>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">— 03 —</div>
+      <div class="page-back"></div>
+    </div>
+
+    <!-- PAGE 4: ARCHITECTURE -->
+    <div class="page" data-page="4" style="z-index: 8;">
+      <div class="page-margin"></div>
+      <div class="page-holes"><span></span><span></span><span></span></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="section-title">ARQUITETURA</h2>
+          </div>
+          <div class="doc-meta">
+            SEÇÃO 03<br>
+            STACK TÉCNICO
+          </div>
+        </div>
+        <div class="arch-flow">
+          <div class="arch-row">
+            <span class="arch-num">01</span>
+            <span class="arch-name">FRONTEND</span>
+            <span class="arch-tech">Next.js 14 · TypeScript · TanStack</span>
+            <span class="arch-desc">Dashboard · SSR · Dossiês</span>
+          </div>
+          <div class="arch-row">
+            <span class="arch-num">02</span>
+            <span class="arch-name">API CORE</span>
+            <span class="arch-tech">ASP.NET Core · C# · EF Core</span>
+            <span class="arch-desc">JWT · RBAC · Multitenancy</span>
+          </div>
+          <div class="arch-row">
+            <span class="arch-num">03</span>
+            <span class="arch-name">IA + CRAWLER</span>
+            <span class="arch-tech">Python · FastAPI · Scrapy</span>
+            <span class="arch-desc">LangChain · LangGraph · Agents</span>
+          </div>
+          <div class="arch-row">
+            <span class="arch-num">04</span>
+            <span class="arch-name">INTELIGÊNCIA</span>
+            <span class="arch-tech">GPT-4o-mini · Semantic Kernel</span>
+            <span class="arch-desc">RAG · Embeddings · Trilha</span>
+          </div>
+          <div class="arch-row">
+            <span class="arch-num">05</span>
+            <span class="arch-name">DADOS</span>
+            <span class="arch-tech">PostgreSQL · pgVector · R2</span>
+            <span class="arch-desc">Supabase · Object Storage</span>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">— 04 —</div>
+      <div class="page-back"></div>
+    </div>
+
+    <!-- PAGE 5: PROTOTYPE -->
+    <div class="page" data-page="5" style="z-index: 7;">
+      <div class="page-margin"></div>
+      <div class="page-holes"><span></span><span></span><span></span></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="section-title">PROTÓTIPO</h2>
+          </div>
+          <div class="doc-meta">
+            SEÇÃO 04<br>
+            STATUS ATUAL
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 20px; flex: 1;">
+          <div class="grid-card green">
+            <h3 class="card-title">✓ Mockup de Telas Funcional</h3>
+            <p class="card-text">Simulador de fluxo da aplicação com múltiplas interfaces: login, dashboard, dossiês, análise tributária e geração de pareceres.</p>
+          </div>
+          <div class="grid-card blue">
+            <h3 class="card-title">✓ Arquitetura Documentada</h3>
+            <p class="card-text">Stack completo Next.js → ASP.NET → Python → LLM. Modelos de negócio, precificação detalhada e receita projetada.</p>
+          </div>
+          <div style="margin-top: auto; padding: 18px; background: rgba(0,0,0,0.08); border: 1px dashed rgba(0,0,0,0.3);">
+            <p style="font-family: 'Special Elite', monospace; font-size: 11px; color: var(--ink-black); letter-spacing: 1px; margin-bottom: 8px;">// ACESSO AOS PROTÓTIPOS //</p>
+            <p style="font-family: 'Courier Prime', monospace; font-size: 12px; color: var(--ink-blue); font-weight: 700;">📊 katsumouley.github.io/ecotax-arquitetura</p>
+            <p style="font-family: 'Courier Prime', monospace; font-size: 12px; color: var(--ink-blue); font-weight: 700;">🎨 katsumouley.github.io/Ecotax-prototype</p>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">— 05 —</div>
+      <div class="page-back"></div>
+    </div>
+
+    <!-- PAGE 6: MONETIZATION -->
+    <div class="page" data-page="6" style="z-index: 6;">
+      <div class="page-margin"></div>
+      <div class="page-holes"><span></span><span></span><span></span></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="section-title">MONETIZAÇÃO</h2>
+          </div>
+          <div class="doc-meta">
+            SEÇÃO 05<br>
+            MODELO DE NEGÓCIO
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 15px; flex: 1;">
+          <div class="grid-card">
+            <h3 class="card-title">📦 SaaS — Assinatura Recorrente</h3>
+            <p class="card-text"><strong>R$ 297–797/mês</strong> · Planos por volume de CNPJs monitorados. Receita previsível (MRR).</p>
+          </div>
+          <div class="grid-card green">
+            <h3 class="card-title">💰 Success Fee — Alto Ticket</h3>
+            <p class="card-text"><strong>5–15%</strong> do crédito tributário recuperado. Ideal para advocacia. Ticket médio: R$ 50k+.</p>
+          </div>
+          <div class="grid-card blue">
+            <h3 class="card-title">⚡ Token-based — Consumo Real</h3>
+            <p class="card-text"><strong>R$ 0,049/1K input · R$ 0,245/1K output</strong>. Margem ~98% sobre custo API. Tokens não expiram.</p>
+          </div>
+          <div class="grid-card">
+            <h3 class="card-title">🏷️ White Label — Licenciamento</h3>
+            <p class="card-text"><strong>R$ 15k+ setup · R$ 3k+/mês</strong>. Grandes bancas licenciam a plataforma com marca própria.</p>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">— 06 —</div>
+      <div class="page-back"></div>
+    </div>
+
+    <!-- PAGE 7: TOKEN PRICING -->
+    <div class="page" data-page="7" style="z-index: 5;">
+      <div class="page-margin"></div>
+      <div class="page-holes"><span></span><span></span><span></span></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="section-title">PRECIFICAÇÃO</h2>
+          </div>
+          <div class="doc-meta">
+            SEÇÃO 06<br>
+            MODELO TOKEN
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+          <div class="grid-card">
+            <div class="card-icon">📥</div>
+            <h3 class="card-title">INPUT</h3>
+            <p style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(28px,3.5vw,40px); color: var(--stamp-green); letter-spacing: 2px;">R$ 49 / 1M</p>
+            <p class="card-text" style="margin-top: 5px;">Documentos, contexto, leis enviadas à IA</p>
+          </div>
+          <div class="grid-card blue">
+            <div class="card-icon">📤</div>
+            <h3 class="card-title">OUTPUT</h3>
+            <p style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(28px,3.5vw,40px); color: var(--stamp-green); letter-spacing: 2px;">R$ 245 / 1M</p>
+            <p class="card-text" style="margin-top: 5px;">Pareceres, análises e respostas geradas</p>
+          </div>
+        </div>
+        <div style="flex: 1;">
+          <p class="subtitle">// EXEMPLOS DE CONSUMO POR OPERAÇÃO //</p>
+          <table class="data-table">
+            <thead>
+              <tr><th>OPERAÇÃO</th><th>INPUT</th><th>OUTPUT</th><th>CUSTO</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Triagem de documento</td><td>2K</td><td>0,3K</td><td class="price">R$ 0,17</td></tr>
+              <tr><td>Chat sobre dossiê</td><td>8K</td><td>1K</td><td class="price">R$ 0,64</td></tr>
+              <tr><td>Análise tributária (1 CNPJ)</td><td>40K</td><td>5K</td><td class="price">R$ 3,18</td></tr>
+              <tr><td>Parecer + trilha de evidências</td><td>80K</td><td>15K</td><td class="price">R$ 7,59</td></tr>
+              <tr><td>Tese tributária completa</td><td>200K</td><td>40K</td><td class="price">R$ 19,60</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="page-number">— 07 —</div>
+      <div class="page-back"></div>
+    </div>
+
+    <!-- PAGE 8: REVENUE -->
+    <div class="page" data-page="8" style="z-index: 4;">
+      <div class="page-margin"></div>
+      <div class="page-holes"><span></span><span></span><span></span></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="section-title">PROJEÇÃO</h2>
+          </div>
+          <div class="doc-meta">
+            SEÇÃO 07<br>
+            RECEITA ESTIMADA
+          </div>
+        </div>
+        <div class="scenarios-grid">
+          <div class="scenario-box">
+            <h3 class="scenario-title">📉 CONSERVADOR</h3>
+            <div class="scenario-line"><span>10 SaaS Pro</span><span class="price">R$ 7.970</span></div>
+            <div class="scenario-line"><span>2 Success Fees/mês</span><span class="price">R$ 10.000</span></div>
+            <div class="scenario-total">
+              <span>TOTAL</span>
+              <span>R$ 18k/mês</span>
+            </div>
+          </div>
+          <div class="scenario-box">
+            <h3 class="scenario-title">📈 OTIMISTA</h3>
+            <div class="scenario-line"><span>30 clientes SaaS</span><span class="price">R$ 20.000</span></div>
+            <div class="scenario-line"><span>5 Success Fees/mês</span><span class="price">R$ 35.000</span></div>
+            <div class="scenario-line"><span>1 White Label</span><span class="price">R$ 6.000</span></div>
+            <div class="scenario-total">
+              <span>TOTAL</span>
+              <span>R$ 61k/mês</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">— 08 —</div>
+      <div class="page-back"></div>
+    </div>
+
+    <!-- PAGE 9: ICP -->
+    <div class="page" data-page="9" style="z-index: 3;">
+      <div class="page-margin"></div>
+      <div class="page-holes"><span></span><span></span><span></span></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="section-title">PÚBLICO-ALVO</h2>
+          </div>
+          <div class="doc-meta">
+            SEÇÃO 08<br>
+            ICP DEFINIDO
+          </div>
+        </div>
+        <div class="grid-2x2">
+          <div class="grid-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+              <div class="card-icon">🏢</div>
+              <span class="stamp red" style="font-size: 9px; padding: 2px 8px;">EARLY ADOPTER</span>
+            </div>
+            <h3 class="card-title">Escritórios Contábeis</h3>
+            <p class="card-text">Contabilidades atendendo PMEs. Volume alto de mudanças fiscais para monitorar.</p>
+          </div>
+          <div class="grid-card blue">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+              <div class="card-icon">⚖️</div>
+              <span class="stamp blue" style="font-size: 9px; padding: 2px 8px;">ALTO TICKET</span>
+            </div>
+            <h3 class="card-title">Advocacia Tributária</h3>
+            <p class="card-text">Recuperação de crédito e teses. Jurisprudência impossível de acompanhar manualmente.</p>
+          </div>
+          <div class="grid-card green">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+              <div class="card-icon">🏭</div>
+              <span class="stamp green" style="font-size: 9px; padding: 2px 8px;">ESCALA</span>
+            </div>
+            <h3 class="card-title">Empresas Diretas (PMEs)</h3>
+            <p class="card-text">Varejo, Energia, Construção, Automotivo. Passivos tributários sem jurídico próprio.</p>
+          </div>
+          <div class="grid-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+              <div class="card-icon">🏦</div>
+              <span class="stamp red" style="font-size: 9px; padding: 2px 8px;">WHITE LABEL</span>
+            </div>
+            <h3 class="card-title">Grandes Escritórios</h3>
+            <p class="card-text">Bancas e consultorias que licenciam a plataforma com identidade visual própria.</p>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">— 09 —</div>
+      <div class="page-back"></div>
+    </div>
+
+    <!-- PAGE 10: NEXT STEPS -->
+    <div class="page" data-page="10" style="z-index: 2;">
+      <div class="page-margin"></div>
+      <div class="page-holes"><span></span><span></span><span></span></div>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="section-title">PRÓXIMAS ETAPAS</h2>
+          </div>
+          <div class="doc-meta">
+            SEÇÃO 09<br>
+            ROADMAP
+          </div>
+        </div>
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <h4 class="step-title">MVP COM LLM REAL</h4>
+              <p class="step-desc">Integração API OpenAI (GPT-4o-mini) com RAG em PostgreSQL + pgVector. Endpoints reais.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <h4 class="step-title">CRAWLER FUNCIONAL</h4>
+              <p class="step-desc">Coleta Diário Oficial + API CNJ. Deduplicação SHA-256. Alimenta vector store.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <h4 class="step-title">TESTES COM CASO REAL</h4>
+              <p class="step-desc">Validação com escritório/advogado piloto. Ajuste de prompts e qualidade da análise.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">04</div>
+            <div class="step-content">
+              <h4 class="step-title">GO-TO-MARKET</h4>
+              <p class="step-desc">Inbound via LinkedIn + Cold reach para escritórios e bancas. Trial freemium.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-number">— 10 —</div>
+      <div class="page-back"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- STAPLER SCENE -->
+<div class="stapler-scene" id="staplerScene">
+  <div class="wall"></div>
+  
+  <div class="final-folder">
+    <div class="folder-tab"></div>
+    <div class="final-folder-content">
+      <h1>EcoTax</h1>
+      <p>OBRIGADO</p>
+    </div>
+    <div class="final-stamp">ARQUIVADO</div>
+  </div>
+
+  <div class="impact"></div>
+
+  <div class="staple"></div>
+
+  <div class="stapler">
+    <div class="stapler-top"></div>
+    <div class="stapler-bottom"></div>
+  </div>
+
+  <div class="final-message">
+    <p>// FIM DA APRESENTAÇÃO //</p>
+    <button class="restart-btn" onclick="restartPresentation()">REABRIR DOSSIÊ</button>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-controls">
+  <button class="nav-btn" id="prevBtn" onclick="prevPage()">◄ ANTERIOR</button>
+  <span class="page-counter"><span id="currentPage">01</span> / <span id="totalPages">10</span></span>
+  <button class="nav-btn" id="nextBtn" onclick="nextPage()">PRÓXIMA ►</button>
+</div>
+
+<script>
+const pages = document.querySelectorAll('.page');
+const totalPages = pages.length;
+let currentPage = 1;
+let isAnimating = false;
+
+document.getElementById('totalPages').textContent = String(totalPages).padStart(2, '0');
+
+function updateUI() {
+  document.getElementById('currentPage').textContent = String(currentPage).padStart(2, '0');
+  document.getElementById('prevBtn').disabled = currentPage === 1;
+  document.getElementById('nextBtn').textContent = currentPage === totalPages ? 'GRAMPEAR ►' : 'PRÓXIMA ►';
+}
+
+function nextPage() {
+  if (isAnimating) return;
+  
+  if (currentPage === totalPages) {
+    triggerStapler();
+    return;
+  }
+  
+  isAnimating = true;
+  const page = document.querySelector(`.page[data-page="${currentPage}"]`);
+  page.classList.add('flipped');
+  currentPage++;
+  updateUI();
+  
+  setTimeout(() => { isAnimating = false; }, 1200);
+}
+
+function prevPage() {
+  if (isAnimating || currentPage === 1) return;
+  
+  isAnimating = true;
+  currentPage--;
+  const page = document.querySelector(`.page[data-page="${currentPage}"]`);
+  page.classList.remove('flipped');
+  updateUI();
+  
+  setTimeout(() => { isAnimating = false; }, 1200);
+}
+
+function triggerStapler() {
+  document.getElementById('staplerScene').classList.add('active');
+  document.querySelector('.nav-controls').style.display = 'none';
+  
+  // Play impact sound effect (visual feedback only)
+}
+
+function restartPresentation() {
+  document.getElementById('staplerScene').classList.remove('active');
+  document.querySelector('.nav-controls').style.display = 'flex';
+  
+  pages.forEach(p => p.classList.remove('flipped'));
+  currentPage = 1;
+  updateUI();
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('staplerScene').classList.contains('active')) return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextPage(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); prevPage(); }
+});
+
+updateUI();
+</script>
+
+</body>
+</html>
